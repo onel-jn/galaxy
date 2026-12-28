@@ -1,7 +1,6 @@
 import { GuideRow } from '../components/GuideRow'
 import { Icon } from '../components/Icon'
 import { Models } from '../components/Models'
-import { PracticePhone } from '../components/PracticePhone'
 import { Search } from '../components/Search'
 import { categories } from '../content'
 import type { Category } from '../content/types'
@@ -19,16 +18,12 @@ export const Home = () => (
   <main>
     <div className="hero">
       <div className="wrap hero__inner">
-        <div>
-          <h1>
-            갤럭시 S24,
-            <br />
-            이제 쉽게 쓰세요
-          </h1>
-          <p className="hero__lead">어려운 말은 빼고, 누를 곳만 그림으로 하나씩 알려드려요.</p>
-          <Search />
-        </div>
-        <PracticePhone />
+        <h1>
+          갤럭시 S24, <br />
+          이제 쉽게 쓰세요
+        </h1>
+        <p className="hero__lead">어려운 말은 빼고, 누를 곳만 그림으로 하나씩 알려드려요.</p>
+        <Search />
       </div>
     </div>
 
@@ -46,18 +41,17 @@ export const Home = () => (
             {shortTitle}
           </a>
         ))}
-        <a href="#models" data-tone="indigo" onClick={() => jumpTo('models')}>
-          <span className="dot">
-            <Icon name="film" />
-          </span>
-          내 모델
-        </a>
       </nav>
       {features.map((category) => (
         <div className="group" key={category.id} id={category.id} data-tone={category.tone}>
           <div className="group__title">
             <h3>{category.title}</h3>
             <p>{category.description}</p>
+            {category.id === 'ultra' && (
+              <a className="btn btn--plain" href="#models" onClick={() => jumpTo('models')}>
+                내 폰이 울트라인지 확인하기
+              </a>
+            )}
           </div>
           <div className="group__rows">
             <Rows category={category} />

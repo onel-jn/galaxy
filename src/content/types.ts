@@ -1,6 +1,6 @@
 import type { IconName } from '../components/icons'
 
-export type Tone = 'blue' | 'cyan' | 'indigo' | 'green' | 'yellow' | 'coral' | 'red'
+export type Tone = 'blue' | 'cyan' | 'indigo' | 'green' | 'yellow' | 'coral' | 'red' | 'slate'
 
 export type Visual =
   | { kind: 'menu'; label: string }

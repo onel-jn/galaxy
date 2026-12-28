@@ -5,6 +5,7 @@ import { safe } from './guides/safe'
 import { talk } from './guides/talk'
 import { photo } from './guides/photo'
 import { read } from './guides/read'
+import { ultra } from './guides/ultra'
 import { help } from './guides/help'
 
 /** 화면에 나오는 순서 그대로예요. 순서를 바꾸면 화면도 바뀝니다. */
@@ -62,6 +63,15 @@ export const categories: Category[] = [
     icon: 'search',
     tone: 'indigo',
     guides: read,
+  },
+  {
+    id: 'ultra',
+    title: 'S24 울트라에만 있는 기능',
+    shortTitle: '울트라 전용',
+    description: 'S펜과 더 좋은 카메라를 써보세요',
+    icon: 'pen',
+    tone: 'slate',
+    guides: ultra,
   },
   {
     id: 'help',

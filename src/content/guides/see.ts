@@ -1,5 +1,5 @@
 import type { Guide } from '../types'
-import { openSettings, openDisplay, menu, turnOn, slideRight, icon, openUsefulFeatures } from '../steps'
+import { openSettings, openDisplay, menu, turnOn, slideRight, icon } from '../steps'
 
 export const see: Guide[] = [
   {
@@ -144,42 +144,6 @@ export const see: Guide[] = [
       '사람마다 다른 소리로 정할 수도 있어요. 그 사람과의 대화방 오른쪽 위 ‘대화 설정’에서 ‘알림 소리’를 누르세요.',
       '카카오톡 소리가 안 나면 카카오톡의 ‘전체 설정 → 알림’에서 메시지 알림과 소리가 켜져 있는지 보세요.',
       '통화 중에는 카카오톡 알림 소리가 나지 않아요.',
-    ],
-  },
-
-  {
-    id: 'spen',
-    title: 'S펜 돋보기로 크게 보기',
-    summary: 'S24 울트라만 돼요',
-    icon: 'pen',
-    source: 1855342,
-    keywords: 's펜 울트라 ultra 에어 커맨드 돋보기 확대',
-    why: '작은 글씨 위에 S펜을 가까이 대면 크게 보여줘요.',
-    need: 'S24 울트라에만 S펜이 들어 있어요.',
-    parts: [
-      {
-        title: '처음 한 번만 설정하세요',
-        steps: [
-          openSettings,
-          openUsefulFeatures,
-          menu('‘S펜’을 누르세요', 'S펜'),
-          turnOn('‘에어 커맨드’를 켜세요', '에어 커맨드'),
-        ],
-      },
-      {
-        title: '돋보기 쓰기',
-        steps: [
-          icon('S펜 끝을 살짝 눌렀다가 빼내세요', 'S펜', 'pen'),
-          icon('펜을 화면에 가까이 대고, 나타난 아이콘을 누르세요', '에어 커맨드', 'star'),
-          menu('‘돋보기’를 누르세요', '돋보기'),
-          icon('크게 볼 곳에 펜을 가까이 대세요', '돋보기', 'search'),
-        ],
-      },
-    ],
-    tips: [
-      '다 쓰면 ‘딸깍’ 소리가 날 때까지 밀어 넣으세요.',
-      '다른 휴대폰의 S펜은 끼우지 마세요. 빠지지 않거나 고장 날 수 있어요.',
-      '펜으로 화면을 세게 누르면 펜촉이 상해요.',
     ],
   },
 ]

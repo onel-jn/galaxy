@@ -1,28 +1,30 @@
 @use 'mixins' as *;
 
 .hero {
-  padding-block: clamp(36px, 5vw, 64px);
+  padding-block: clamp(24px, 4vw, 48px);
   background: var(--hero);
   &__inner {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    align-items: center;
-    gap: 32px 56px;
-    @include phone {
-      grid-template-columns: 1fr;
-    }
+    max-width: 760px;
+    text-align: center;
   }
   h1 {
-    font-size: clamp(2rem, 4.6vw, 2.9rem);
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    br {
+      display: none;
+      @include phone {
+        display: inline;
+      }
+    }
   }
   &__lead {
-    margin-top: 16px;
-    font-size: 1.1rem;
+    margin-top: 8px;
+    font-size: 1rem;
   }
 }
 
 .search {
-  margin-top: 28px;
+  margin-top: 18px;
+  text-align: left;
   &__box {
     display: flex;
     align-items: center;
@@ -61,10 +63,10 @@
 }
 
 .section {
-  padding-top: 72px;
+  padding-top: 56px;
   scroll-margin-top: 40px;
   @include phone {
-    padding-top: 56px;
+    padding-top: 40px;
   }
   &__title {
     margin-bottom: 32px;
@@ -116,6 +118,9 @@
   }
   p {
     margin-top: 8px;
+  }
+  .btn {
+    margin-top: 18px;
   }
   &__rows {
     display: grid;

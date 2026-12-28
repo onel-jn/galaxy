@@ -1,0 +1,114 @@
+// 색과 글자 크기. 디자인을 바꾸고 싶으면 이 파일부터 보세요.
+@use 'sass:list';
+
+:root {
+  color-scheme: light;
+  --bg: #f2f4f6;
+  --card: #fff;
+  --soft: #f2f4f6;
+  --line: #e5e8eb;
+  --ink: #191f28;
+  --sub: #4e5968;
+  --blue: #1b64da;
+  --blue-soft: #e8f3ff;
+  --skeleton: #dfe3e8;
+  --visual: #eef1f4;
+  --shadow: 0 12px 32px #2b4a7a26;
+  --hero:
+    radial-gradient(60% 90% at -5% 45%, #f8ee9d 0, #f8ee9d00 70%),
+    radial-gradient(38% 80% at 104% 85%, #f6e58c 0, #f6e58c00 75%),
+    radial-gradient(45% 75% at 78% 25%, #79b4ff 0, #79b4ff00 75%),
+    radial-gradient(40% 80% at 40% 100%, #8cc4ff 0, #8cc4ff00 75%),
+    linear-gradient(115deg, #d9efff, #b5daff 60%, #a4ceff);
+
+  // 글자 크기: 거의 모든 글자가 rem 이라 이 값 하나로 전체가 커진다
+  font-size: 20px;
+  &[data-size='s'] {
+    font-size: 17px;
+  }
+  &[data-size='l'] {
+    font-size: 24px;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101013;
+  --card: #1d1d23;
+  --soft: #2b2c34;
+  --line: #33343d;
+  --ink: #f5f6f8;
+  --sub: #c0c6ce;
+  --blue: #7ab5ff;
+  --blue-soft: #1c3352;
+  --skeleton: #3d3f49;
+  --visual: #26272e;
+  --shadow: 0 12px 32px #0008;
+  --hero:
+    radial-gradient(50% 80% at -5% 45%, #5d5a2a 0, #5d5a2a00 70%),
+    radial-gradient(38% 80% at 104% 85%, #5b5223 0, #5b522300 75%),
+    radial-gradient(45% 75% at 78% 25%, #1f4f91 0, #1f4f9100 75%), linear-gradient(115deg, #12243d, #173762);
+}
+
+// 분류별 색: 이름 → (아이콘, 밝은 배경 2색, 어두운 배경 2색). types.ts 의 Tone 과 이름이 같아야 한다.
+$tones: (
+  'blue': (
+    #2b6fe0,
+    #dbe8ff,
+    #a9c9ff,
+    #1b2a47,
+    #24437a,
+  ),
+  'cyan': (
+    #0c7fa8,
+    #dcf5ff,
+    #a8e2fb,
+    #143040,
+    #1a4c64,
+  ),
+  'indigo': (
+    #5663c7,
+    #e8ebff,
+    #c6cefb,
+    #22253f,
+    #343b69,
+  ),
+  'green': (
+    #1a7f5a,
+    #e0f5ec,
+    #aee6cd,
+    #17322a,
+    #1d5341,
+  ),
+  'yellow': (
+    #a86f00,
+    #fff9d9,
+    #ffeb94,
+    #36311a,
+    #574c1c,
+  ),
+  'coral': (
+    #c2512a,
+    #ffeee6,
+    #ffcbb5,
+    #3a231b,
+    #633625,
+  ),
+  'red': (
+    #c93a4b,
+    #ffe9ec,
+    #ffc9d0,
+    #3a1c21,
+    #612a33,
+  ),
+);
+
+@each $name, $c in $tones {
+  [data-tone='#{$name}'] {
+    --tone: #{list.nth($c, 1)};
+    --tone-bg: linear-gradient(120deg, #{list.nth($c, 2)}, #{list.nth($c, 3)});
+  }
+  [data-theme='dark'] [data-tone='#{$name}'] {
+    --tone-bg: linear-gradient(120deg, #{list.nth($c, 4)}, #{list.nth($c, 5)});
+  }
+}

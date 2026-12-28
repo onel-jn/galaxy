@@ -1,0 +1,135 @@
+@use 'mixins' as *;
+
+// 글자 크기·밝기 버튼은 스크롤해도 항상 보인다. 여기 글자는 px 라서 ‘크게’에서도 줄이 넘치지 않는다.
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  @include phone {
+    top: -52px; // 이름 줄만 위로 밀려나고 설정 줄은 남는다
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 10px 28px;
+    min-height: 76px;
+    @include phone {
+      display: block;
+      padding: 0 16px 8px;
+    }
+  }
+  &__brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    @include not-desktop {
+      margin-right: auto;
+    }
+    @include phone {
+      display: flex;
+      align-items: center;
+      height: 52px;
+    }
+  }
+}
+
+.settings {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  > span {
+    color: var(--sub);
+    white-space: nowrap;
+  }
+  @include phone {
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 16px;
+    > span {
+      font-size: 15px;
+    }
+    .settings__wide {
+      display: none;
+    }
+  }
+}
+
+.choice {
+  display: flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--soft);
+  button {
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 11px;
+    color: var(--sub);
+    font-weight: 600;
+    white-space: nowrap;
+    &[aria-pressed='true'] {
+      background: var(--blue);
+      color: var(--card);
+      font-weight: 700;
+    }
+  }
+  @include phone {
+    padding: 3px;
+    button {
+      padding: 0 9px;
+    }
+  }
+}
+
+// 휴대폰에서는 화면 아래, PC에서는 위쪽 메뉴
+.tabs {
+  color: var(--sub);
+  font-weight: 600;
+  a {
+    white-space: nowrap;
+    border-radius: 12px;
+  }
+  [aria-current] {
+    color: var(--blue);
+    font-weight: 800;
+  }
+  @include not-desktop {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    border-radius: 22px 22px 0 0;
+    background: var(--card);
+    font-size: 15px;
+    text-align: center;
+    a {
+      min-height: 54px;
+      padding: 4px 0;
+    }
+    .icon {
+      display: block;
+      width: 26px;
+      height: 26px;
+      margin: 0 auto 2px;
+    }
+  }
+  @include desktop {
+    display: flex;
+    gap: 4px;
+    margin-right: auto;
+    font-size: 17px;
+    a {
+      padding: 12px;
+    }
+    .icon {
+      display: none;
+    }
+  }
+}

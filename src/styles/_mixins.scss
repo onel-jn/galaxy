@@ -1,0 +1,16 @@
+// 화면 너비 기준. 여기만 고치면 모든 파일에 적용된다.
+@mixin phone {
+  @media (max-width: 760px) {
+    @content;
+  }
+}
+@mixin not-desktop {
+  @media (max-width: 999px) {
+    @content;
+  }
+}
+@mixin desktop {
+  @media (min-width: 1000px) {
+    @content;
+  }
+}

@@ -51,3 +51,7 @@
 | 여러 글에 나오는 같은 단계 (예: ‘설정’ 앱 열기) | `src/content/steps.ts` |
 | 색, 글자 크기 3단계, 어두운 화면 | `src/styles/_tokens.scss` |
 | 아이콘 | `src/components/icons.ts` |
+
+## 배포
+
+`main`에 푸시하면 GitHub Actions가 사이트를 만들어 <https://onel-jn.github.io/galaxy/> 에 올려요. 처음 한 번은 저장소의 Settings → Pages → Source를 **GitHub Actions**로 바꿔야 해요.
